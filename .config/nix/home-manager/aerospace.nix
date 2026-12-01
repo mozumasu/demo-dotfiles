@@ -1,4 +1,36 @@
-{ browser, ... }:
+{
+  browser,
+  config,
+  pkgs,
+  ...
+}:
+let
+  aerospace = "${config.programs.aerospace.package}/bin/aerospace";
+  # 今のモニターにあるウィンドウを、ワークスペース名と window-id の順に並べ、
+  # 今のウィンドウの次 (prev なら前) へフォーカスを移す。ほかのワークスペースのウィンドウなら、そのワークスペースへ切り替わる
+  focusWindowOnMonitor = pkgs.writeShellScript "aerospace-focus-window-on-monitor" ''
+    set -euo pipefail
+    direction=''${1:-next}
+    mapfile -t ids < <(
+      ${aerospace} list-windows --monitor focused --format '%{workspace} %{window-id}' |
+        sort -k1,1V -k2,2n | awk '{print $2}'
+    )
+    (( ''${#ids[@]} == 0 )) && exit 0
+    current=$(${aerospace} list-windows --focused --format '%{window-id}' 2>/dev/null || true)
+    index=-1
+    for i in "''${!ids[@]}"; do
+      [[ ''${ids[$i]} == "$current" ]] && index=$i
+    done
+    count=''${#ids[@]}
+    if [[ $direction == prev ]]; then
+      (( index < 0 )) && index=0
+      target=''${ids[$(( (index - 1 + count) % count ))]}
+    else
+      target=''${ids[$(( (index + 1) % count ))]}
+    fi
+    ${aerospace} focus --window-id "$target"
+  '';
+in
 {
   programs.aerospace = {
     enable = true;
@@ -141,9 +173,9 @@
         cmd-ctrl-j = "focus-monitor down";
         # 配置に関係なく次のモニタへ順番にフォーカスを移す
         cmd-ctrl-tab = "focus-monitor --wrap-around next";
-        # 今のワークスペースの中のウィンドウへ順番にフォーカスを移す (端まで行くと反対の端へ戻る)
-        alt-period = "focus --boundaries-action wrap-around-the-workspace dfs-next";
-        alt-shift-period = "focus --boundaries-action wrap-around-the-workspace dfs-prev";
+        # 今のモニターにあるウィンドウへ、ワークスペースをまたいで順番にフォーカスを移す (端まで行くと反対の端へ戻る)
+        alt-period = "exec-and-forget ${focusWindowOnMonitor} next";
+        alt-shift-period = "exec-and-forget ${focusWindowOnMonitor} prev";
         cmd-shift-backspace = "move-node-to-monitor left";
         cmd-ctrl-shift-l = "move-node-to-monitor right";
         cmd-ctrl-shift-k = "move-node-to-monitor up";
