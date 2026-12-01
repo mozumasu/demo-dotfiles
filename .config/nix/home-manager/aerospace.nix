@@ -141,6 +141,9 @@
         cmd-ctrl-j = "focus-monitor down";
         # 配置に関係なく次のモニタへ順番にフォーカスを移す
         cmd-ctrl-tab = "focus-monitor --wrap-around next";
+        # 今のワークスペースの中のウィンドウへ順番にフォーカスを移す (端まで行くと反対の端へ戻る)
+        alt-period = "focus --boundaries-action wrap-around-the-workspace dfs-next";
+        alt-shift-period = "focus --boundaries-action wrap-around-the-workspace dfs-prev";
         cmd-shift-backspace = "move-node-to-monitor left";
         cmd-ctrl-shift-l = "move-node-to-monitor right";
         cmd-ctrl-shift-k = "move-node-to-monitor up";
