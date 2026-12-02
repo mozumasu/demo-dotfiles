@@ -216,5 +216,9 @@ in
       ".claude/hooks/japanese-guard".source = pkgs.writeShellScript "japanese-guard" ''
         exec ${lib.getExe pkgs.python3} ${claude-code-japanese-guard}/hooks/japanese-guard.py "$@"
       '';
+      # GitHub でリンクにならない issue / PR の参照（repo#123）を、gh で送る前と .md に書いたあとに見つける hook
+      ".claude/hooks/github-ref-guard".source = pkgs.writeShellScript "github-ref-guard" ''
+        exec ${lib.getExe pkgs.python3} ${../../claude/hooks/github-ref-guard.py} "$@"
+      '';
     };
 }
