@@ -93,6 +93,8 @@
     # Homerow の起動中だけ ABC に切り替える (macSKK 経由だとラベルのキー入力が Homerow に届かず、アプリに入ってしまう)
     CustomUserPreferences."com.superultra.Homerow"."auto-switch-input-source-id" =
       "com.apple.keylayout.ABC";
+    # Mission Control (3本指の上スワイプ) を開いたときに Homerow を自動で起動しない
+    CustomUserPreferences."com.superultra.Homerow"."auto-activate-mission-control" = false;
     # スクリーンショットの保存先 (ファイル保存を選んだとき用。フォルダがないとデスクトップに保存される)
     screencapture.location = "~/Pictures/Screenshots";
     screencapture.type = "png";
