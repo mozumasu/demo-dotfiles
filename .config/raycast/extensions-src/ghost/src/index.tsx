@@ -138,9 +138,11 @@ function isListening(port: number): Promise<boolean> {
 const PORTLESS_PROXY_PORT = 1355;
 
 // portless 経由のアプリは、プロキシが落ちていると TTY のない Raycast からは起動できない。
-// 再実行の前にプロキシが待ち受けているか確かめ、無ければ sudo 不要のポートで立てる
+// 再実行の前にプロキシが待ち受けているか確かめ、無ければ sudo 不要のポートで立てる。
+// `nix develop ... -c portless <name> ...` のように portless が先頭でないコマンドも対象にする
 async function ensurePortlessProxy(task: Task) {
-  if (basename(task.command[0] ?? "") !== "portless" || task.command[1] === "proxy") return;
+  const i = task.command.findIndex((arg) => basename(arg) === "portless");
+  if (i === -1 || task.command[i + 1] === "proxy") return;
   if ((await isListening(PORTLESS_PROXY_PORT)) || (await isListening(443))) return;
   await execFileAsync(
     GHOST,
