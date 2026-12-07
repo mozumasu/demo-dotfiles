@@ -4,13 +4,13 @@
             "complex_modifications": {
                 "rules": [
                     {
-                        "description": "ブラウザと WezTerm では macSKK 使用中の Control+J を F19 に置き換える (Web アプリのショートカットに吸われたり、WezTerm が改行として送ったりするため。macSKK 側で F19 をひらがな/確定に割り当てている)。入力ソースが裏で ABC に変わったのに Karabiner が macSKK のままだと思っていると F19 が ABC に捨てられるので、先に macSKK のひらがなを選ぶ (macSKK は選び直されてもモードを変えるだけで、変換中の文字は残る)",
+                        "description": "ブラウザでは macSKK 使用中の Control+J を F19 に置き換える (Web アプリのショートカットに吸われるため。WezTerm は F19 が Neovim にキーとして届くので外し、macos_forward_to_ime_modifier_mask で C-j を IME に渡す。macSKK 側で F19 をひらがな/確定に割り当てている)。入力ソースが裏で ABC に変わったのに Karabiner が macSKK のままだと思っていると F19 が ABC に捨てられるので、先に macSKK のひらがなを選ぶ (macSKK は選び直されてもモードを変えるだけで、変換中の文字は残る)",
                         "manipulators": [
                             {
                                 "conditions": [
                                     {
                                         "type": "frontmost_application_if",
-                                        "bundle_identifiers": ["^company\\.thebrowser\\.Browser$", "^com\\.apple\\.Safari$", "^com\\.github\\.wez\\.wezterm$"]
+                                        "bundle_identifiers": ["^company\\.thebrowser\\.Browser$", "^com\\.apple\\.Safari$"]
                                     },
                                     {
                                         "type": "input_source_if",
