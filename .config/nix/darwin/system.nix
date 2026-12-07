@@ -1,4 +1,4 @@
-{ ... }:
+{ config, ... }:
 {
   system.stateVersion = 5;
 
@@ -106,4 +106,14 @@
 
   # 起動音オフ (nvram の StartupMute を書く)
   system.startup.chime = false;
+
+  # Spotlight の Cmd+Space (64) を切り、Raycast の起動に使う
+  # CustomUserPreferences に書くと AppleSymbolicHotKeys が丸ごと置き換わり、ほかのショートカットの設定が消えるので、
+  # -dict-add で 64 だけを書き換える。parameters は Cmd+Space の既定の値
+  system.activationScripts.postActivation.text = ''
+    sudo -u ${config.system.primaryUser} defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 64 \
+      '<dict><key>enabled</key><false/><key>value</key><dict><key>parameters</key><array><integer>65535</integer><integer>49</integer><integer>1048576</integer></array><key>type</key><string>standard</string></dict></dict>'
+    # ログアウトせずに反映する
+    sudo -u ${config.system.primaryUser} /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+  '';
 }
