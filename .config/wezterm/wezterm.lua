@@ -27,6 +27,24 @@ config.window_background_opacity = 0.75
 -- ぼかしを追加
 config.macos_window_background_blur = 20
 
+-- ホイール 1 段で 5 行スクロールする
+-- Toucan2 のトラックパッドはホイールのイベントを送り、WezTerm はほかのアプリのように加速しないので、既定では遅い
+-- vim や less のような alt screen では、WezTerm の既定の動きのままにする
+config.mouse_bindings = {
+	{
+		event = { Down = { streak = 1, button = { WheelUp = 1 } } },
+		mods = "NONE",
+		alt_screen = false,
+		action = wezterm.action.ScrollByLine(-5),
+	},
+	{
+		event = { Down = { streak = 1, button = { WheelDown = 1 } } },
+		mods = "NONE",
+		alt_screen = false,
+		action = wezterm.action.ScrollByLine(5),
+	},
+}
+
 require("tab").apply_to_config(config)
 require("workspace").apply_to_config(config)
 require("keybinds").apply_to_config(config)
