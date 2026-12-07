@@ -10,7 +10,7 @@
                                 "conditions": [
                                     {
                                         "type": "frontmost_application_if",
-                                        "bundle_identifiers": ["^company\\.thebrowser\\.Browser$", "^com\\.apple\\.Safari$"]
+                                        "bundle_identifiers": ["^company\\.thebrowser\\.Browser$", "^com\\.ardia\\.browser$", "^com\\.google\\.Chrome$", "^com\\.apple\\.Safari$"]
                                     },
                                     {
                                         "type": "input_source_if",
