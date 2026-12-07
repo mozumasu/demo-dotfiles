@@ -9,7 +9,8 @@
     ]
   },
   "env": {
-    "CLAUDE_CODE_PLUGIN_DIRS": "~/dotfiles/.config/claude/plugins/slidev-preview:~/dotfiles/.config/claude/plugins/browser-playwright"
+    "CLAUDE_CODE_PLUGIN_DIRS": "~/dotfiles/.config/claude/plugins/slidev-preview:~/dotfiles/.config/claude/plugins/browser-playwright",
+    "CLAUDE_CODE_SCROLL_SPEED": "10"
   },
   "extraKnownMarketplaces": {
     "claude-community": {
