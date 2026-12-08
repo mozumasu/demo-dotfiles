@@ -6,6 +6,15 @@
   "permissions": {
     "allow": [
       "mcp__claude_ai_Slack__slack_send_message"
+    ],
+    "deny": [
+      "Bash(*init*-upgrade*)",
+      "Bash(*make upgrade*)",
+      "Bash(*make * upgrade*)",
+      "Bash(*providers lock*)",
+      "Bash(*rm *.terraform.lock.hcl*)",
+      "Edit(**/.terraform.lock.hcl)",
+      "Write(**/.terraform.lock.hcl)"
     ]
   },
   "env": {
