@@ -1,0 +1,19 @@
+#!/bin/sh
+# chrome-open の Dia 版。承認ページ (chrome-extension://.../connect.html) の URL を、
+# DIA_PROFILE_DIRECTORY のプロファイルで Dia に開かせる。
+# open -a だとプロファイルの指定が落ちるので、Dia の実行ファイルを直接呼ぶ。起動済みなら、その Dia のウィンドウに開く。
+# Dia は DiaTweaks でパッチを当てていても、実行ファイルの場所は変わらない。
+state="${XDG_STATE_HOME:-$HOME/.local/state}/browser-playwright"
+mkdir -p "$state"
+printf '%s %s\n' "$(date '+%F %T')" "$*" >> "$state/dia-open.log"
+profile=""
+for a in "$@"; do
+  case "$a" in
+    --profile-directory=*) profile="$a" ;;
+  esac
+  url="$a"
+done
+if [ -n "${DIA_PROFILE_DIRECTORY:-}" ]; then
+  profile="--profile-directory=$DIA_PROFILE_DIRECTORY"
+fi
+exec /Applications/Dia.app/Contents/MacOS/Dia ${profile:+"$profile"} "$url" >/dev/null 2>&1

@@ -12,5 +12,19 @@
       "PLAYWRIGHT_MCP_USER_DATA_DIR": "${HOME}/Library/Application Support/Google/Chrome",
       "CHROME_PROFILE_DIRECTORY": "Default"
     }
+  },
+  "playwright-dia": {
+    "command": "playwright-mcp",
+    "args": [
+      "--extension",
+      "--executable-path",
+      "${CLAUDE_PLUGIN_ROOT}/bin/dia-open",
+      "--output-dir",
+      "${HOME}/.cache/playwright-mcp"
+    ],
+    "env": {
+      "PLAYWRIGHT_MCP_USER_DATA_DIR": "${HOME}/Library/Application Support/Dia/User Data",
+      "DIA_PROFILE_DIRECTORY": "Default"
+    }
   }
 }
