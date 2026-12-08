@@ -113,6 +113,14 @@
   # ~/.config/herdr にはソケットやログ、セッション状態も置かれるので設定ファイルだけリンクする
   xdg.configFile."herdr/config.toml".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/herdr/config.toml";
+  # Herdr のデスクトップアプリ (herdr-app) は起動のたびに ~/.config/herdr-app に同梱のレイアウトや mod を書き出すので、自分で書く設定だけリンクする
+  # テーマの選択はレイアウトの状態 (layouts/.state) に保存されるので、初回だけ `herdr-app do app.theme --name solarized` を実行する
+  xdg.configFile."herdr-app/keys.json".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/herdr-app/keys.json";
+  xdg.configFile."herdr-app/settings.json".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/herdr-app/settings.json";
+  xdg.configFile."herdr-app/themes/solarized.json".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/herdr-app/themes/solarized.json";
   xdg.configFile."zeno".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/zeno";
   # Raycast の Script Commands のディレクトリとして ~/.config/raycast/scripts を登録して使う
