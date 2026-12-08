@@ -44,6 +44,8 @@
       # 検証のために一時的に入れる。終わったら外す
       "arc"
       "thebrowsercompany-dia"
+      "cra" # Arc の代わりを目指すオープンソースの Chromium ブラウザ (https://github.com/VictorKildahl/cra)
+      "zen" # Firefox ベースのサイドバー型ブラウザ (https://zen-browser.app/)
     ];
     # Mac App Store 限定のアプリ。mas で入れるので App Store にサインインしておく必要がある
     masApps = {
