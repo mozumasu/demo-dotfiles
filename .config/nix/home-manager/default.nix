@@ -11,6 +11,7 @@
   imports = [
     ./aerospace.nix
     ./claude.nix
+    ./dia-tweaks.nix
     ./ghostty.nix
     ./git.nix
     ./granted.nix
