@@ -67,6 +67,39 @@
     "ctrl-shift-z": "pane.zoom",
     "cmd-shift-r": "pane.rename",
     "cmd-alt-shift-w": "space.close",
+    "ctrl-q shift-/": "app.help",
+    "ctrl-q s": "app.settings",
+    "ctrl-q w": "mod.open:picker",
+    "ctrl-q shift-n": "space.new",
+    "ctrl-q shift-r": "space.rename",
+    "ctrl-q shift-d": "space.close",
+    "ctrl-q p": "space.prev",
+    "ctrl-q n": "space.next",
+    "ctrl-q shift-t": "tab.rename",
+    "ctrl-q shift-x": "tab.close",
+    "ctrl-q shift-p": "pane.rename",
+    "ctrl-q r": "pane.split:right",
+    "ctrl-q d": "pane.split:down",
+    "ctrl-q x": "pane.close",
+    "ctrl-q b": "layout.toggle:sidebar",
+    "ctrl-q shift-l": {
+      "command": "pane.split",
+      "args": {
+        "direction": "right",
+        "argv": [
+          "lazygit"
+        ]
+      }
+    },
+    "ctrl-q shift-v": {
+      "command": "pane.split",
+      "args": {
+        "direction": "right",
+        "argv": [
+          "nvim"
+        ]
+      }
+    },
     "cmd-shift-g": {
       "command": "pane.split",
       "args": {
