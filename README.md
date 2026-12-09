@@ -83,3 +83,16 @@ macOS の設定を nix-darwin と home-manager で管理する。
    mkdir -p ~/src/github.com/mozumasu/nb
    git clone https://github.com/mozumasu/nb-home ~/src/github.com/mozumasu/nb/home
    ```
+
+## 更新
+
+flake の入力 (nixpkgs、llm-agents など) を上げて反映する。上げると `.config/nix/flake.lock` が書き換わるので、コミットする
+
+```sh
+# すべての入力を上げる
+nix flake update --flake ~/dotfiles/.config/nix
+# 1 つだけ上げるときは、入力の名前を渡す (例: Claude Code は llm-agents に入っている)
+nix flake update llm-agents --flake ~/dotfiles/.config/nix
+# 反映する
+sudo darwin-rebuild switch --flake ~/dotfiles/.config/nix
+```
