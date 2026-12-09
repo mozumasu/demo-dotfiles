@@ -9,7 +9,7 @@
 # @raycast.icon 📚
 # @raycast.packageName Claude
 # @raycast.argument1 { "type": "text", "placeholder": "追加の指示 (任意)", "optional": true }
-# @raycast.description クリップボードの内容を固有名詞を除いた技術スクラップに要約してコピー
+# @raycast.description クリップボードの内容を固有名詞を除いた技術スクラップに要約し、nb の home ノートブックに保存してコピー
 #
 # Documentation:
 # @raycast.author mozumasu
@@ -49,7 +49,8 @@ prompt="以下のテキストを、あとで見返せる汎用的な技術スク
 $(<"$rules_file")
 
 # 出力
-- 出力はマークダウン本文のみ。前置きや説明、コードフェンスでの全体囲みは不要"
+- 1 行目には、トピックを表す英小文字とハイフンだけのファイル名を書く (例: \`crane.md\`, \`ecs-exec.md\`)。バッククォートで囲まない
+- 2 行目以降はマークダウン本文のみ。前置きや説明、コードフェンスでの全体囲みは不要"
 if [ -n "$extra" ]; then
   prompt="$prompt
 
@@ -66,7 +67,23 @@ if [ -z "$result" ]; then
   exit 1
 fi
 
+filename=$(printf '%s\n' "$result" | head -n 1 | tr -d '[:space:]`')
+body=$(printf '%s\n' "$result" | tail -n +2 | sed '/./,$!d')
+
 if [ -z "${NO_PBCOPY:-}" ]; then
-  printf '%s\n' "$result" | pbcopy
+  printf '%s\n' "$body" | pbcopy
 fi
-printf '%s\n' "$result"
+printf '%s\n' "$body"
+echo
+
+# nb の home ノートブックに保存する。既存のノートは上書きせず、クリップボードの内容を手で追記してもらう
+# nb は自動でコミットするので、ここでコミットはしない
+if [[ ! "$filename" =~ ^[a-z0-9][a-z0-9-]*\.md$ ]]; then
+  echo "ファイル名を取り出せなかったため、nb には保存していません (1 行目: $filename)"
+  exit 1
+fi
+if nb home:show "$filename" --path >/dev/null 2>&1; then
+  echo "home:$filename は既にあるため保存していません。クリップボードの内容を追記してください。"
+  exit 1
+fi
+nb home:add "$filename" --content "$body"
