@@ -141,8 +141,7 @@ const PORTLESS_PROXY_PORT = 1355;
 // 再実行の前にプロキシが待ち受けているか確かめ、無ければ sudo 不要のポートで立てる。
 // `nix develop ... -c portless <name> ...` のように portless が先頭でないコマンドも対象にする
 async function ensurePortlessProxy(task: Task) {
-  const i = task.command.findIndex((arg) => basename(arg) === "portless");
-  if (i === -1 || task.command[i + 1] === "proxy") return;
+  if (!task.command.some((arg) => basename(arg) === "portless") || isPortlessProxy(task)) return;
   if ((await isListening(PORTLESS_PROXY_PORT)) || (await isListening(443))) return;
   await execFileAsync(
     GHOST,
@@ -157,8 +156,21 @@ async function ensurePortlessProxy(task: Task) {
   throw new Error(`portless のプロキシが ${PORTLESS_PROXY_PORT} 番で起動しませんでした`);
 }
 
+function isPortlessProxy(task: Task): boolean {
+  const i = task.command.findIndex((arg) => basename(arg) === "portless");
+  return i !== -1 && task.command[i + 1] === "proxy";
+}
+
 // 起動したときの環境変数で同じディレクトリから起動し直す。Raycast の環境で動かすと PATH などが足りない
 async function rerunTask(task: Task) {
+  // プロキシが動いているときに proxy start を起動し直しても、"already running" ですぐに終わるだけになる
+  if (
+    isPortlessProxy(task) &&
+    task.status !== "running" &&
+    ((await isListening(PORTLESS_PROXY_PORT)) || (await isListening(443)))
+  ) {
+    throw new Error("portless のプロキシはすでに動いています");
+  }
   if (task.status === "running" && isAlive(task.pid)) {
     await stopTask(task, false);
     if (!(await waitForExit(task.pid, 10_000))) {
@@ -264,8 +276,9 @@ export default function Command() {
   const runCounts = new Map<string, number>();
   for (const t of tasks ?? []) runCounts.set(taskKey(t), (runCounts.get(taskKey(t)) ?? 0) + 1);
   const seen = new Set(running.map(taskKey));
+  // 終わった portless proxy start は、プロキシを立てたら終わる。アプリの再実行で必要なら立て直すので出さない
   const finished = (tasks ?? []).filter((t) => {
-    if (t.status === "running" || seen.has(taskKey(t))) return false;
+    if (t.status === "running" || isPortlessProxy(t) || seen.has(taskKey(t))) return false;
     seen.add(taskKey(t));
     return true;
   });
